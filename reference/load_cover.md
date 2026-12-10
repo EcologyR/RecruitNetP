@@ -24,5 +24,7 @@ a data frame containing canopy cover data
 ## Examples
 
 ``` r
+if (FALSE) { # interactive()
 cover_data <- load_cover()
+}
 ```

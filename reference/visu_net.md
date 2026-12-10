@@ -98,9 +98,9 @@ a graph representing a network of plant-plant interactions.
 # corresponds to the scaled frequency of recruitment (*Fcr*):
 visu_net(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Fcr", mode="uni", scale_w=0.01)
 
-#> IGRAPH a2c1491 DNW- 24 221 -- 
+#> IGRAPH 6112342 DNW- 24 221 -- 
 #> + attr: name (v/c), weight (e/n)
-#> + edges from a2c1491 (vertex names):
+#> + edges from 6112342 (vertex names):
 #>  [1] Artemisia_barrelieri ->Artemisia_barrelieri
 #>  [2] Lygeum_spartum       ->Artemisia_barrelieri
 #>  [3] Ononis_natrix        ->Artemisia_barrelieri
@@ -115,9 +115,9 @@ visu_net(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Fcr", mode="u
 # scaled *Ns* index:
 visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="uni", scale_w=5)
 
-#> IGRAPH 564d36a DNW- 21 94 -- 
+#> IGRAPH 1304731 DNW- 21 94 -- 
 #> + attr: name (v/c), weight (e/n)
-#> + edges from 564d36a (vertex names):
+#> + edges from 1304731 (vertex names):
 #>  [1] Artemisia_barrelieri ->Artemisia_barrelieri
 #>  [2] Helichrysum_stoechas ->Artemisia_barrelieri
 #>  [3] Phagnalon_saxatile   ->Artemisia_barrelieri
@@ -132,15 +132,15 @@ visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="un
 # scaled *Ns* index. Canopy species are shown in the upper row and recruits in the lower
 # row of the graph:
 visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="bi", scale_w=5)
-
+#> Error: 'plotweb' is not an exported object from 'namespace:bipartite'
 
 # Unipartite representation of a recruitment depression (*competition*) network. Link
 # width corresponds to the scaled *RII* index:
 visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="uni", scale_w=5)
 
-#> IGRAPH e6433ad DNW- 17 36 -- 
+#> IGRAPH f890cb8 DNW- 17 36 -- 
 #> + attr: name (v/c), weight (e/n)
-#> + edges from e6433ad (vertex names):
+#> + edges from f890cb8 (vertex names):
 #>  [1] Ononis_natrix       ->Asparagus_albus    
 #>  [2] Thymus_hyemalis     ->Asparagus_albus    
 #>  [3] Ononis_natrix       ->Ballota_hirsuta    
@@ -155,6 +155,6 @@ visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="
 # width corresponds to the scaled *RII* index. Canopy species are shown in the upper row
 # and recruits in the lower row of the graph:
 visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="bi", scale_w=5)
-
+#> Error: 'plotweb' is not an exported object from 'namespace:bipartite'
 
 ```
