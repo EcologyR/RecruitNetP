@@ -563,6 +563,7 @@ partial_RNs_UNI <- function(int_data, k) {
   if (!"Plot" %in% names(int_data)) stop("your interactions data lacks a column named Plots. This function requires data assembled in plots.")
 
   # Prepare the data
+  int_data <- int_data[which(int_data$Frequency!=0),] # Interactions data must not contain explicit zeroes.
   int_data$Pcr <- ifelse(int_data$Frequency==0,0,1)
   netRaw <- data.frame(cbind(int_data$Plot, int_data$Canopy, int_data$Recruit, int_data$Pcr))
   colnames(netRaw) <- c("Plot", "Canopy", "Recruit", "Pcr")
