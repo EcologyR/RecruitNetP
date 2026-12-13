@@ -52,6 +52,7 @@ link_completeness <- function(int_data = NULL,
   type <- match.arg(type)
 
   data_raw <- int_data
+  data_raw <- data_raw[which(data_raw$Frequency!=0),] # Interactions data must not contain explicit zeroes.
   data_RN <- aggr_RN_UNI(data_raw)
 
   # Completeness based on incidence data.
