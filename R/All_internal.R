@@ -544,8 +544,8 @@ node_degrees_UNI <- function(int_data) {
   node_abund <- matrix_Ac[1,]
 
   # Specialization
-  effective_canopy_service <- exp(-1*rowSums((t(matrix_Fcr)/canopy_contribution)*log(t(matrix_Fcr)/canopy_contribution), na.rm=TRUE))
-  effective_recruit_niche <- exp(-1*rowSums((matrix_Fcr/recruit_bank_abundance)*log(matrix_Fcr/recruit_bank_abundance), na.rm=TRUE))
+  effective_canopy_service <- ifelse(canopy_contribution == 0, 0, exp(-1*rowSums((t(matrix_Fcr)/canopy_contribution)*log(t(matrix_Fcr)/canopy_contribution), na.rm=TRUE)))
+  effective_recruit_niche <- ifelse(recruit_bank_abundance == 0,exp(-1*rowSums((matrix_Fcr/recruit_bank_abundance)*log(matrix_Fcr/recruit_bank_abundance), na.rm=TRUE)))
 
   node_deg <- data.frame(cbind(names(canopy_service_width), node_abund, canopy_service_width, canopy_contribution, effective_canopy_service, recruit_niche_width, recruit_bank_abundance, effective_recruit_niche))
   colnames(node_deg) <- c("Node", "Ac", "canopy_service_width", "canopy_contribution", "effective_canopy_service", "recruitment_niche_width", "recruit_bank_abundance", "effective_recruitment_niche")
@@ -563,6 +563,7 @@ partial_RNs_UNI <- function(int_data, k) {
   if (!"Plot" %in% names(int_data)) stop("your interactions data lacks a column named Plots. This function requires data assembled in plots.")
 
   # Prepare the data
+  int_data <- int_data[which(int_data$Frequency!=0),] # Interactions data must not contain explicit zeroes.
   int_data$Pcr <- ifelse(int_data$Frequency==0,0,1)
   netRaw <- data.frame(cbind(int_data$Plot, int_data$Canopy, int_data$Recruit, int_data$Pcr))
   colnames(netRaw) <- c("Plot", "Canopy", "Recruit", "Pcr")
