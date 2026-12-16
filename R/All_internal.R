@@ -544,8 +544,8 @@ node_degrees_UNI <- function(int_data) {
   node_abund <- matrix_Ac[1,]
 
   # Specialization
-  effective_canopy_service <- exp(-1*rowSums((t(matrix_Fcr)/canopy_contribution)*log(t(matrix_Fcr)/canopy_contribution), na.rm=TRUE))
-  effective_recruit_niche <- exp(-1*rowSums((matrix_Fcr/recruit_bank_abundance)*log(matrix_Fcr/recruit_bank_abundance), na.rm=TRUE))
+  effective_canopy_service <- ifelse(canopy_contribution == 0, 0, exp(-1*rowSums((t(matrix_Fcr)/canopy_contribution)*log(t(matrix_Fcr)/canopy_contribution), na.rm=TRUE)))
+  effective_recruit_niche <- ifelse(recruit_bank_abundance == 0,exp(-1*rowSums((matrix_Fcr/recruit_bank_abundance)*log(matrix_Fcr/recruit_bank_abundance), na.rm=TRUE)))
 
   node_deg <- data.frame(cbind(names(canopy_service_width), node_abund, canopy_service_width, canopy_contribution, effective_canopy_service, recruit_niche_width, recruit_bank_abundance, effective_recruit_niche))
   colnames(node_deg) <- c("Node", "Ac", "canopy_service_width", "canopy_contribution", "effective_canopy_service", "recruitment_niche_width", "recruit_bank_abundance", "effective_recruitment_niche")
