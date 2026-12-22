@@ -43,10 +43,11 @@
 #'
 RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
                         weight = c("Fcr","Pcr","Dcr","Dro","Ns", "NintC", "NintA",
-                                   "RII")){
+                                   "RII"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
   weight <- match.arg(weight)
+  p.adj <- match.arg(p.adj)
 
   if (!"Open" %in% int_data$Canopy)
     stop("ERROR: your data does not contain a node named Open or it is
@@ -84,7 +85,7 @@ RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
 
     data<-comm_to_RN_BI(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI (data))
+    df<-suppressWarnings(int_significance_BI (data, p.adj = p.adj))
 
     if(nrow(df[df$Effect_int=="Enhancing",])==0){
 
@@ -107,7 +108,7 @@ RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
 
     data<-comm_to_RN_UNI_COMP(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI_COMP (data))
+    df<-suppressWarnings(int_significance_BI_COMP (data, p.adj = p.adj))
 
     if(nrow(df[df$Effect_int=="Depressing",])==0){
 
