@@ -281,7 +281,7 @@ associndex_UNISITE_UNI <- function(int_data = NULL, threshold_density = NULL) {
 
 # int_significance_UNI()
 
-int_significance_UNI <- function(int_data){
+int_significance_UNI <- function(int_data,p.adj=c("TRUE","FALSE")){
 
   if (!"Open" %in% int_data$Canopy) stop("tests cannot be conducted because your data does not contain a node named Open or it is spelled differently.")
 
@@ -299,10 +299,15 @@ int_significance_UNI <- function(int_data){
   }
   df$extreme_p <- extreme_p
 
-  testability <- c()
+   <- c()
   for(i in 1:n_tests) {
-    testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
+    [i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+
+  if(p.adj=="FALSE"){ testability <-testability}
+  if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+
+
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -314,6 +319,10 @@ int_significance_UNI <- function(int_data){
            Significance[i] <- stats::chisq.test(c(df$Fcr[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+
+  if(p.adj=="FALSE"){ Significance <-Significance}
+  if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+
   df$Significance <- Significance
 
   Test_type <- c()
@@ -378,7 +387,7 @@ bipartite_RNs_UNI <- function(int_data, effect_var = int_data$Effect_int, int_ty
 
 # canopy_service_test_UNI()
 
-canopy_service_test_UNI <- function(int_data){
+canopy_service_test_UNI <- function(int_data,p.adj=c("TRUE","FALSE")){
 
   df <- pre_associndex_UNISITE_UNI(int_data)
   sp_Fc <- stats::aggregate(Fcr ~ Canopy, data = df, FUN = sum)
@@ -406,6 +415,10 @@ canopy_service_test_UNI <- function(int_data){
   for(i in 1:n_tests) {
     testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+
+  if(p.adj=="FALSE"){ testability <-testability}
+ if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+  
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -417,6 +430,10 @@ canopy_service_test_UNI <- function(int_data){
            Significance[i] <- stats::chisq.test(c(df$Fc[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+  
+  if(p.adj=="FALSE"){ Significance <-Significance}
+  if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+
   df$Significance <- Significance
 
   Test_type <- c()
@@ -453,7 +470,7 @@ canopy_service_test_UNI <- function(int_data){
 
 # recruitment_niche_test_UNI()
 
-recruitment_niche_test_UNI <- function(int_data){
+recruitment_niche_test_UNI <- function(int_data,p.adj=c("TRUE","FALSE")){
 
   df <- pre_associndex_UNISITE_UNI(int_data)
   sp_Fr <- stats::aggregate(Fcr ~ Recruit, data = df, FUN = sum)
@@ -481,6 +498,10 @@ recruitment_niche_test_UNI <- function(int_data){
   for(i in 1:n_tests) {
     testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+
+  if(p.adj=="FALSE"){ testability <-testability}
+  if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -492,6 +513,10 @@ recruitment_niche_test_UNI <- function(int_data){
            Significance[i] <- stats::chisq.test(c(df$Fr[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+
+  if(p.adj=="FALSE"){ Significance <-Significance}
+  if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+  
   df$Significance <- Significance
 
   Test_type <- c()
@@ -1239,7 +1264,7 @@ associndex_UNISITE_BI_COMP <- function(int_data = NULL,
 # int_significance() replace pre_associndex by pre_associndex_UNISITE_BI
 
 
-int_significance_BI <- function(int_data){
+int_significance_BI <- function(int_data,p.adj=c("TRUE","FALSE")){
 
   if (!"Open" %in% int_data$Canopy)
     stop("tests cannot be conducted because your data does not contain a node
@@ -1263,6 +1288,9 @@ int_significance_BI <- function(int_data){
   for(i in 1:n_tests) {
     testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+if(p.adj=="FALSE"){ testability <-testability}
+if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+  
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -1274,6 +1302,9 @@ int_significance_BI <- function(int_data){
            Significance[i] <- stats::chisq.test(c(df$Fcr[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+if(p.adj=="FALSE"){ Significance <-Significance}
+if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+ 
   df$Significance <- Significance
 
   Test_type <- c()
@@ -1312,7 +1343,7 @@ int_significance_BI <- function(int_data){
 # int_significance() replace pre_associndex by pre_associndex_UNISITE_BI_COMP
 
 
-int_significance_BI_COMP <- function(int_data){
+int_significance_BI_COMP <- function(int_data,p.adj=c("TRUE","FALSE")){
 
   if (!"Open" %in% int_data$Canopy)
     stop("tests cannot be conducted because your data does not contain a node
@@ -1336,6 +1367,10 @@ int_significance_BI_COMP <- function(int_data){
   for(i in 1:n_tests) {
     testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+
+  if(p.adj=="FALSE"){ testability <-testability}
+  if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -1347,6 +1382,10 @@ int_significance_BI_COMP <- function(int_data){
            Significance[i] <- stats::chisq.test(c(df$Fcr[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+
+  if(p.adj=="FALSE"){ Significance <-Significance}
+  if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+  
   df$Significance <- Significance
 
   Test_type <- c()
