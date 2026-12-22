@@ -104,9 +104,10 @@
 #' int_signif_comp <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "comp")
 #' head(int_signif_comp)
 #'
-int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp")){
+int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
+  p.adj <- match.arg(p.adj)
 
   if (!"Open" %in% int_data$Canopy) {
     stop("tests cannot be conducted because your data does not contain a
@@ -116,7 +117,7 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="rec"){
 
     data<-comm_to_RN_UNI(int_data,cover_data)
-    df<-int_significance_UNI(data)
+    df<-int_significance_UNI(data,p.adj = p.adj)
     if(length(unique(df$Test_type))>1) {
       message("Different tests were used for different canopy-recruit pairs.
               Check column Test_type")
@@ -126,7 +127,7 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="fac"){
 
     data<-comm_to_RN_BI(int_data,cover_data)
-    df<-int_significance_BI (data)
+    df<-int_significance_BI (data,p.adj = p.adj)
     df<-df[df$Effect_int=="Enhancing",]
     if(length(unique(df$Test_type))>1)
       message("Different tests were used for different canopy-recruit pairs.
@@ -136,7 +137,7 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="comp"){
 
     data<-comm_to_RN_UNI_COMP(int_data,cover_data)
-    df<-int_significance_BI_COMP(data)
+    df<-int_significance_BI_COMP(data,p.adj = p.adj)
     df<-df[df$Effect_int=="Depressing",]
     if(length(unique(df$Test_type))>1)
       message("Different tests were used for different canopy-recruit pairs.
