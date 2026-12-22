@@ -18,7 +18,7 @@
 #' canopy_service_test(Amoladeras_int, Amoladeras_cover)
 #'
 
-canopy_service_test <- function(int_data, cover_data){
+canopy_service_test <- function(int_data, cover_data,p.adj=c("TRUE","FALSE")){
 
   df<-associndex(int_data,cover_data, expand="yes", rm_sp_no_cover="onlycanopy", threshold_density = NULL)
   sp_Fc <- stats::aggregate(Fcr ~ Canopy, data = df, FUN = sum)
@@ -47,6 +47,9 @@ canopy_service_test <- function(int_data, cover_data){
   for(i in 1:n_tests) {
     testability[i] <- stats::binom.test(df$Ftot[i], df$Ftot[i], df$extreme_p[i], alternative ="two.sided")$p.value
   }
+if(p.adj=="FALSE"){ testability <-testability}
+if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = length( Significance))}
+  
   df$testability <- testability
 
   # Binomial (or Chi square) Test Significance
@@ -58,6 +61,10 @@ canopy_service_test <- function(int_data, cover_data){
            Significance[i] <- stats::chisq.test(c(df$Fc[i], df$Fro[i]), p = c(df$exp_p[i], 1-df$exp_p[i]))$p.value
     )
   }
+
+  if(p.adj=="FALSE"){ Significance <-Significance}
+  if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = length( Significance))}
+  
   df$Significance <- Significance
 
   Test_type <- vector(mode = "character", length = nrow(df))
