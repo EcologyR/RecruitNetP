@@ -1,5 +1,9 @@
 #' Visualize a heatmap of the interactions matrix.
 #'
+#'@description
+#' It allows the visualization of the matrices of general recruitment, recruitment enhancement (i.e.
+#' facilitation) or recruitment depression (i.e. competition) interactions, presenting different 
+#' metrics and allowing for multiple testing adjustments
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #'
@@ -22,6 +26,7 @@
 #'   possible interactions in the study system). "Open" is not included as a
 #'   canopy species category.
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #' @param weight
 #' Specifies the metric used to represent interaction strength (i.e., the
@@ -51,7 +56,7 @@
 #' @export
 #'
 #' @examples
-#' RN_heatmap(Amoladeras_int, Amoladeras_cover, int_type="fac", weight ="Ns")
+#' RN_heatmap(Amoladeras_int, Amoladeras_cover, int_type="fac", weight ="Ns",p.adj ="FALSE")
 #'
 RN_heatmap <- function(int_data,cover_data,int_type=c("rec","fac","comp"), weight = c("Pcr","Fcr","Dcr","Dro","Ns", "NintC", "NintA", "RII"),p.adj = c("TRUE", "FALSE")) {
 
