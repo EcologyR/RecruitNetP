@@ -1,16 +1,13 @@
 #' Graph of nodes and interactions
 #'
 #' @description
-#' Plant-plant interaction network visualization as a graph. On one hand, it is
-#' the visualization of the nodes and interactions, which can be visualized in two
-#' formats, either as a graph conducted with this function or as an adjacency matrix,
-#' with the function *`RN_heatmap`*. And on the other hand, three functions, one for
-#' each interaction type network, to visualize the functional topology of general
-#' recruitment networks *`visu_funtopol_rec`* and the structural topology of the
-#' recruitment enhancement *`visu_topol_fac`* and depression *`visu_topol_depre`*
-#' networks respectively. It also allows the possibility of obtaining the results 
-#'correcting from multiple testing.
-#'
+#' Plant-plant interaction network visualization as a graph. 
+#' Arrows point from canopy species (predecessor node) to recruit species (successor node).
+#' When interaction type is "rec" it represents the space occopied by a canopy species that will be replaced by a recruit species in the future.
+#' When it is "fac" this represents which canopy species enhances the recruitment of another (recruit) species or itself.
+#' When it is "comp" it represents which canopy species depresses the recuitment of another (recruit) species or itself.
+#' It also allows the possibility of obtaining the results correcting from multiple testing.
+#'    
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #'
@@ -105,7 +102,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
 
     scale<-scale_w # a factor used to adjust the magnitude of the weight ( i.e. width of the arrows)
     # We transpose the adjacency matrix so that arrows point from canopy to recruit,
-    #this represents which species will replace a the space ocupied by the canopy in the future.
+    
     plot(RN_igraph,
          edge.arrow.size=.3,
          edge.width = igraph::E(RN_igraph)$weight*scale,
@@ -130,7 +127,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
   if(int_type=="fac" && mode=="uni"){
 
 
-    mat <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight,p.adj = p.adj)
+    mat <- suppressWarnings(t(RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight,p.adj = p.adj)))
     edge_list <- as.data.frame(as.table(mat))
     colnames(edge_list) <- c("from", "to", "weight")
     edge_list <- subset(edge_list, weight > 0)
@@ -139,7 +136,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
 
     scale<-scale_w # a factor used to adjust the magnitude of the weight ( i.e. width of the arrows)
     # We transpose the adjacency matrix so that arrows point from canopy to recruit,
-    #this represents which species enhances its recuitment under another species or itself.
+    
     plot(RN_igraph,
          edge.arrow.size=.3,
          edge.width = igraph::E(RN_igraph)$weight*scale,
@@ -163,7 +160,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
   if(int_type=="comp" && mode=="uni"){
 
 
-    mat <- RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight,p.adj = p.adj)
+    mat <- suppressWarnings(t(RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight,p.adj = p.adj)))
     edge_list <- as.data.frame(as.table(mat))
     colnames(edge_list) <- c("from", "to", "weight")
 
@@ -176,7 +173,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
 
     scale<-scale_w # a factor used to adjust the magnitude of the weight ( i.e. width of the arrows)
     # We transpose the adjacency matrix so that arrows point from canopy to recruit,
-    #this represents which species enhances its recuitment under another species or itself.
+    
     plot(RN_igraph,
          edge.arrow.size=.3,
          edge.width = igraph::E(RN_igraph)$weight*scale,
@@ -208,7 +205,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
 
     # Graficar la red
     bipartite::plotweb(sorted_a,
-            srt = 90,
+            srt = 0,
             higher_italic = TRUE,
             lower_italic = TRUE,
             higher_color = "#E69F00",  # Canopy
@@ -231,7 +228,7 @@ if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is r
 
     # Graficar la red
     bipartite::plotweb(sorted_a,
-            srt = 90,
+            srt = 0,
             higher_italic = TRUE,
             lower_italic = TRUE,
             higher_color = "#E69F00",  # Canopy
