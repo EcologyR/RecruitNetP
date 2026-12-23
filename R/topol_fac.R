@@ -2,12 +2,14 @@
 #' @description
 #' provides summary and node-based information of number of species involved
 #' in loops of reciprocal facilitation or simple indirect facilitation linear
-#' paths from (or to) any given species.
+#' paths from (or to) any given species. It also allows the possibility of obtaining the 
+#'results correcting from multiple testing.
 #'
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #'
 #' @param direction the direction of the link
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #' @returns A list with two elements, one with the information of reciprocal
 #'  facilitation loops and another with information of the simple linear
@@ -55,16 +57,16 @@
 #'
 #' @examples
 #'
-#'topol_fac(test_data$com,test_data$cov, direction="out")
+#'topol_fac(test_data$com,test_data$cov, direction="out",p.adj="FALSE")
 #'
-#'topol_fac(test_data$com,test_data$cov, direction="in")
+#'topol_fac(test_data$com,test_data$cov, direction="in",p.adj="FALSE")
 #'
 #'
-topol_fac <- function(int_data,cover_data, direction=c("in","out")){
+topol_fac <- function(int_data,cover_data, direction=c("in","out"),p.adj = c("TRUE", "FALSE")){
 
   direction <- match.arg(direction)
-
-  M<-RN_to_matrix(int_data, cover_data, int_type="fac",weight="Pcr")
+  p.adj <- match.arg(p.adj)
+  M<-RN_to_matrix(int_data, cover_data, int_type="fac",weight="Pcr",p.adj = p.adj)
 
   #make a square matrix to build a unipartite directed graph to assess
   #reciprocal facilitation
