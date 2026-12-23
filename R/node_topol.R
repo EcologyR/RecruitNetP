@@ -6,6 +6,8 @@
 #'    - *rec*: Estimates eigenvector centrality and extended neighborhoods for the general recruitment network.
 #'    - *fac*: Estimates eigenvector centrality and extended neighborhoods for the facilitation network.
 #'    - *comp*: Estimates eigenvector centrality and extended neighborhoods for the competition network.
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
+
 #' @returns data frame
 #'
 #' a data frame with estimates of the implications of each plant species in indirect interactions with the rest of species, both as canopy and recruit. Specifically, the estimates provided are the following:
@@ -26,21 +28,23 @@
 #'
 #' @examples
 #'
-#'summary_node_topol_rec <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="rec")
+#'summary_node_topol_rec <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="rec",p.adj="FALSE")
 #'head(summary_node_topol_rec)
 #'
-#'summary_node_topol_fac <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="fac")
+#'summary_node_topol_fac <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="fac",p.adj="FALSE")
 #'head(summary_node_topol_fac)
 #'
-#'summary_node_topol_comp <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="comp")
+#'summary_node_topol_comp <- node_topol(Amoladeras_int,Amoladeras_cover, int_type="comp",p.adj="FALSE")
 #'head(summary_node_topol_comp)
 #'
 #'
-node_topol <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
+node_topol <- function(int_data,cover_data, int_type=c("rec","fac","comp"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
-
+  p.adj <- match.arg(p.adj)
   if(int_type=="rec"){
+
+    if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is run in this interactin type")}
 
     int_data<-comm_to_RN_UNI(int_data,cover_data)
 
@@ -57,7 +61,7 @@ node_topol <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
 
   if(int_type=="fac"){
 
-    my_mat<-RN_to_matrix (int_data,cover_data, int_type="fac", weight="Pcr")
+    my_mat<-RN_to_matrix (int_data,cover_data, int_type="fac", weight="Pcr",p.adj = p.adj)
 
     #complete with 0 to make a square matrix
 
@@ -83,7 +87,7 @@ node_topol <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
 
   if(int_type=="comp"){
 
-    my_mat<-RN_to_matrix (int_data,cover_data, int_type="comp", weight="RII")
+    my_mat<-RN_to_matrix (int_data,cover_data, int_type="comp", weight="RII",p.adj = p.adj)
     my_mat<-ifelse(my_mat<0,1,0)
 
     #complete with 0 to make a square matrix
