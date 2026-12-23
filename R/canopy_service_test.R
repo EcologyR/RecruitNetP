@@ -76,6 +76,7 @@ if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = leng
   }
   df$Test_type <- Test_type
 
+  message("P-values are unadjusted for multiple tests")
   if(length(unique(df$Test_type))>1) message("Different tests were used for different canopy-recruit pairs. Check column Test_type")
 
   Effect_int <- vector(mode = "character", length = nrow(df))
