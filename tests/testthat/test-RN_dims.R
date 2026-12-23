@@ -3,7 +3,8 @@ test_that("RN_dims works for recruitment networks in Amoladeras", {
   out <- RN_dims(
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
-    int_type   = "rec"
+    int_type   = "rec",
+    p.adj = "FALSE"
   )
 
   # Output structure
@@ -19,7 +20,8 @@ test_that("RN_dims computes connectance correctly for rec networks", {
   out <- RN_dims(
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
-    int_type   = "rec"
+    int_type   = "rec",
+    p.adj = "FALSE"
   )
 
   # Manual calculation
@@ -37,7 +39,8 @@ test_that("RN_dims works for facilitation networks in Amoladeras", {
    out <- RN_dims(
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
-    int_type   = "fac"
+    int_type   = "fac",
+     p.adj = "FALSE"
   )
 
   expect_s3_class(out, "data.frame")
@@ -53,7 +56,8 @@ test_that("RN_dims works for competition networks in Amoladeras", {
  out <- RN_dims(
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
-    int_type   = "comp"
+    int_type   = "comp",
+   p.adj = "FALSE"
   )
 
   expect_s3_class(out, "data.frame")
@@ -66,10 +70,10 @@ test_that("RN_dims works for competition networks in Amoladeras", {
 test_that("RN_dims connectance for bipartite networks is correctly calculated", {
 
 
-  fac_dims <- RN_dims(Amoladeras_int, Amoladeras_cover, int_type = "fac")
-
+  fac_dims <- RN_dims(Amoladeras_int, Amoladeras_cover, int_type = "fac",p.adj = "FALSE")
+  
   mat <- RN_to_matrix(Amoladeras_int, Amoladeras_cover,
-                      int_type = "fac", weight = "Pcr")
+                      int_type = "fac", weight = "Pcr",p.adj = "FALSE")
 
   n_links <- sum(mat)
   connectance_expected <- n_links / (nrow(mat) * ncol(mat))
