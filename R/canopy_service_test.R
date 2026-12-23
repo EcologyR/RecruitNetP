@@ -1,4 +1,5 @@
 #' Identifies whether a species acts as depressing, enhancing or neutral
+#' It also allows the possibility of obtaining the results correcting from multiple testing.
 #' @description
 #' Tests whether a canopy species has a depressing, enhancing or neutral
 #' effect on recruitment in general (i.e., at the community level) compared
@@ -7,6 +8,7 @@
 #'
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #'
 #' @returns Data frame with the same variables provided by the function
@@ -15,7 +17,7 @@
 #' @export
 #'
 #' @examples
-#' canopy_service_test(Amoladeras_int, Amoladeras_cover)
+#' canopy_service_test(Amoladeras_int, Amoladeras_cover,p.adj="FALSE")
 #'
 
 canopy_service_test <- function(int_data, cover_data,p.adj=c("TRUE","FALSE")){
@@ -76,7 +78,7 @@ if(p.adj=="TRUE"){ testability <-p.adjust( testability, method = "fdr", n = leng
   }
   df$Test_type <- Test_type
 
-  message("P-values are unadjusted for multiple tests")
+ 
   if(length(unique(df$Test_type))>1) message("Different tests were used for different canopy-recruit pairs. Check column Test_type")
 
   Effect_int <- vector(mode = "character", length = nrow(df))
