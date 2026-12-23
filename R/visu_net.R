@@ -8,7 +8,8 @@
 #' each interaction type network, to visualize the functional topology of general
 #' recruitment networks *`visu_funtopol_rec`* and the structural topology of the
 #' recruitment enhancement *`visu_topol_fac`* and depression *`visu_topol_depre`*
-#' networks respectively.
+#' networks respectively. It also allows the possibility of obtaining the results 
+#'correcting from multiple testing.
 #'
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
@@ -47,6 +48,7 @@
 #' of the links. In some networks, high values can result in the overlapping of links
 #' that difficult the visualization.
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #' @returns a graph representing a network of plant-plant interactions.
 #'
 #' @export
@@ -54,42 +56,44 @@
 #' @examples
 #' # Unipartite network representation of a general recruitment network. Link width
 #' # corresponds to the scaled frequency of recruitment (*Fcr*):
-#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Fcr", mode="uni", scale_w=0.01)
+#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Fcr", mode="uni", scale_w=0.01, p.adj="FALSE")
 #'
 #' # Unipartite representation of a facilitation network. Link width corresponds to the
 #' # scaled *Ns* index:
-#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="uni", scale_w=5)
+#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="uni", scale_w=5, p.adj="FALSE")
 #'
 #' # Bipartite representation of a facilitation network. Link width corresponds to the
 #' # scaled *Ns* index. Canopy species are shown in the upper row and recruits in the lower
 #' # row of the graph:
-#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="bi", scale_w=5)
+#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="fac", weight="Ns", mode="bi", scale_w=5, p.adj="FALSE")
 #'
 #' # Unipartite representation of a recruitment depression (*competition*) network. Link
 #' # width corresponds to the scaled *RII* index:
-#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="uni", scale_w=5)
+#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="uni", scale_w=5, p.adj="FALSE")
 #'
 #' # Bipartite representation of a recruitment depression (*competition*) network. Link
 #' # width corresponds to the scaled *RII* index. Canopy species are shown in the upper row
 #' # and recruits in the lower row of the graph:
-#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="bi", scale_w=5)
+#' visu_net(Amoladeras_int, Amoladeras_cover, int_type="comp", weight="RII", mode="bi", scale_w=5, p.adj="FALSE")
 #'
 #'
 visu_net<-function(int_data,cover_data,int_type=c("rec","fac","comp"),
                    weight = c("Pcr","Fcr","Dcr","Dro","Ns", "NintC", "NintA", "RII"),
-                   mode= c("uni","bi"), scale_w=1) {
+                   mode= c("uni","bi"), scale_w=1,p.adj = c("TRUE", "FALSE")) {
 
   int_type <- match.arg(int_type)
   weight <- match.arg(weight)
   mode <- match.arg(mode)
+  p.adj <- match.arg(p.ad
 
   if(int_type=="rec" && mode=="bi"){
     warning("Here recruitment networks are considered as replacement networks sensu Alcantara et al. 2019. JVS, 30:1239-1249, and thus unipartite by definition. Therefore, the combination of int_type=rec,and mode=uni is not provided")
   }
 
   if(int_type=="rec" && mode=="uni"){
+if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is run in this interactin type")}
 
-    mat <- suppressWarnings(t(RN_to_matrix(int_data, cover_data, int_type = "rec", weight = weight)))
+    mat <- suppressWarnings(t(RN_to_matrix(int_data, cover_data, int_type = "rec", weight = weight,p.adj="FALSE")))
     edge_list <- as.data.frame(as.table(mat))
     colnames(edge_list) <- c("from", "to", "weight")
     edge_list <- subset(edge_list, weight > 0)
@@ -126,7 +130,7 @@ visu_net<-function(int_data,cover_data,int_type=c("rec","fac","comp"),
   if(int_type=="fac" && mode=="uni"){
 
 
-    mat <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight)
+    mat <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight,p.adj = p.adj)
     edge_list <- as.data.frame(as.table(mat))
     colnames(edge_list) <- c("from", "to", "weight")
     edge_list <- subset(edge_list, weight > 0)
@@ -159,7 +163,7 @@ visu_net<-function(int_data,cover_data,int_type=c("rec","fac","comp"),
   if(int_type=="comp" && mode=="uni"){
 
 
-    mat <- RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight)
+    mat <- RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight,p.adj = p.adj)
     edge_list <- as.data.frame(as.table(mat))
     colnames(edge_list) <- c("from", "to", "weight")
 
@@ -197,7 +201,7 @@ visu_net<-function(int_data,cover_data,int_type=c("rec","fac","comp"),
   if(int_type=="fac" && mode=="bi"){
 
 
-    a <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight)
+    a <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = weight,p.adj = p.adj)
     scale<-scale_w
     a<-a*scale
     sorted_a <- bipartite::sortweb(a, sort.order = "dec")
@@ -218,7 +222,7 @@ visu_net<-function(int_data,cover_data,int_type=c("rec","fac","comp"),
   if(int_type=="comp" && mode=="bi"){
 
 
-    a <- RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight)
+    a <- RN_to_matrix(int_data, cover_data, int_type = "comp", weight = weight,p.adj = p.adj)
     scale<-scale_w
 
     if(weight%in%c("Ns", "NintC", "NintA", "RII")){a<-a*scale*(-1)}else{a<-a*scale}
