@@ -1,9 +1,9 @@
 #' Identifies whether a species acts as depressing, enhancing or neutral
-#' It also allows the possibility of obtaining the results correcting from multiple testing.
 #' @description
 #' Tests whether a canopy species has a depressing, enhancing or neutral
 #' effect on recruitment in general (i.e., at the community level) compared
 #' to the "Open", independently considering all the recruit species together.
+#' It also allows the possibility of obtaining the results correcting from multiple testing.
 #'
 #'
 #' @inheritParams check_interactions
