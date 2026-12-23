@@ -61,6 +61,8 @@ RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
 
   if(int_type=="rec"){
 
+    if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is run in this interactin type")}
+
     index<-suppressWarnings(associndex(int_data,cover_data,expand="yes",
                                        rm_sp_no_cover="allsp"))
     data<-comm_to_RN_UNI(int_data,cover_data)
