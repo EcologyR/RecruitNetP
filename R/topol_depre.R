@@ -2,12 +2,14 @@
 #' @description
 #' provides summary and node-based information of number of species involved
 #' in intransitive loops of recruitment depression or simple indirect
-#' recruitment depression linear paths from (or to) any given species.
+#' recruitment depression linear paths from (or to) any given species. 
+#'It also allows the possibility of obtaining the results correcting from multiple testing.
 #'
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #' @param direction direction of the links, "in" or "out"
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #'
 #' @returns A list with two elements, one with the information of intransitive
@@ -61,16 +63,17 @@
 #'
 #'
 #' @examples
-#'topol_depre(test_data$com,test_data$cov, direction="out")
+#'topol_depre(test_data$com,test_data$cov, direction="out",p.adj="FALSE")
 #'
-#'topol_depre(test_data$com,test_data$cov, direction="in")
+#'topol_depre(test_data$com,test_data$cov, direction="in",p.adj="FALSE")
 #'
 #'
-topol_depre <- function(int_data,cover_data, direction=c("in","out")){
+topol_depre <- function(int_data,cover_data, direction=c("in","out"),p.adj = c("TRUE", "FALSE")){
 
   direction <- match.arg(direction)
+   p.adj <- match.arg(p.adj)
 
-  M<-RN_to_matrix(int_data, cover_data, int_type="comp",weight="Pcr")
+  M<-RN_to_matrix(int_data, cover_data, int_type="comp",weight="Pcr",p.adj="FALSE")
 
   #make a square matrix to build a unipartite directed graph to assess reciprocal facilitation
 
