@@ -5,8 +5,14 @@
 #' converts the community data collected in the field, where each row represents
 #' a single canopy-recruit interaction, into a matrix format, with recruit
 #' species as rows and canopy species as columns. For general recruitment
-#' networks, the matrix should be square including all species observed at the study site. This means that the same set of species appears in both rows and columns, with "Open" areas treated as an additional category in both the Canopy and Recruit variables. In contrast, for recruitment enhancement (i.e. facilitation) or depression (i.e. competition), the matrix can be non-square. In this case, rows represent the species whose recruitment is enhanced or suppressed, while columns represent the canopy species that influence this recruitment. These two groups may not include the same species.
-
+#' networks, the matrix should be square including all species observed at the study site. 
+#' This means that the same set of species appears in both rows and columns, with "Open" areas 
+#' treated as an additional category in both the Canopy and Recruit variables. In contrast, for 
+#'recruitment enhancement (i.e. facilitation) or depression (i.e. competition), the matrix can be non-square. 
+#'In this case, rows represent the species whose recruitment is enhanced or suppressed, while columns represent the 
+#'canopy species that influence this recruitment. These two groups may not include the same species.
+#'It also allows the possibility of obtaining the results correcting from multiple testing.
+#'
 #' @inheritParams int_significance
 #' @param weight Specifies the metric used to represent interaction strength
 #' (i.e., the weight) assigned to each pair of species in the matrix. Explanation of its
@@ -26,7 +32,7 @@
 #'   - *NIntA*: The ***Additive symmetry intensity index***.
 #'   - *NIntC*: The ***Commutative symmetry intensity index***.
 #'   - *RII*: The ***Relative Interaction Index***.
-
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #' @returns
 #'A matrix with recruit species in rows and canopy species in columns,
@@ -38,21 +44,24 @@
 #'
 #' @examples
 #'
-#' RN_to_matrix(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Dcr")
+#' RN_to_matrix(Amoladeras_int, Amoladeras_cover, int_type="rec", weight="Dcr",p.adj ="FALSE")
 #'
 #'
 RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
                         weight = c("Fcr","Pcr","Dcr","Dro","Ns", "NintC", "NintA",
-                                   "RII")){
+                                   "RII"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
   weight <- match.arg(weight)
+  p.adj <- match.arg(p.adj)
 
   if (!"Open" %in% int_data$Canopy)
     stop("ERROR: your data does not contain a node named Open or it is
          spelled differently.")
 
   if(int_type=="rec"){
+
+    if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is run in this interactin type")}
 
     index<-suppressWarnings(associndex(int_data,cover_data,expand="yes",
                                        rm_sp_no_cover="allsp"))
@@ -84,7 +93,7 @@ RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
 
     data<-comm_to_RN_BI(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI (data))
+    df<-suppressWarnings(int_significance_BI (data, p.adj = p.adj))
 
     if(nrow(df[df$Effect_int=="Enhancing",])==0){
 
@@ -107,7 +116,7 @@ RN_to_matrix<- function(int_data,cover_data, int_type=c("rec", "fac","comp"),
 
     data<-comm_to_RN_UNI_COMP(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI_COMP (data))
+    df<-suppressWarnings(int_significance_BI_COMP (data, p.adj = p.adj))
 
     if(nrow(df[df$Effect_int=="Depressing",])==0){
 

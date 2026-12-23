@@ -21,6 +21,8 @@
 #'   non-detected interactions are considered (i.e. expanding with 0 all
 #'   possible interactions in the study system). "Open" is not included as a
 #'   canopy species category.
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
+
 #'
 #' @returns
 #' The output depends on the type of interaction considered.
@@ -79,15 +81,16 @@
 #' @export
 #'
 #' @examples
-#' out <- node_degrees(Amoladeras_int, Amoladeras_cover, int_type="rec")
+#' out <- node_degrees(Amoladeras_int, Amoladeras_cover, int_type="rec",p.adj="FALSE")
 #' head(out)
 
-node_degrees <- function(int_data,cover_data, int_type=c("rec", "fac","comp")) {
+node_degrees <- function(int_data,cover_data, int_type=c("rec", "fac","comp"),p.adj = c("TRUE", "FALSE")) {
 
   int_type <- match.arg(int_type)
+p.adj <- match.arg(p.adj)
 
   if(int_type=="rec"){
-
+if(p.adj="TRUE"){warning("p.adj will be ignored because no statistical test is run in this interactin type")}
     data<-comm_to_RN_UNI(int_data, cover_data)
     node_deg<-node_degrees_UNI(data)
 
@@ -96,13 +99,13 @@ node_degrees <- function(int_data,cover_data, int_type=c("rec", "fac","comp")) {
 
   if(int_type=="fac"){
 
-    node_deg<-suppressWarnings(node_degrees_BI(int_data,cover_data))
+    node_deg<-suppressWarnings(node_degrees_BI(int_data,cover_data,p.adj = p.adj))
 
   }
 
   if(int_type=="comp"){
 
-    node_deg<-suppressWarnings(node_degrees_BI_COMP(int_data,cover_data))
+    node_deg<-suppressWarnings(node_degrees_BI_COMP(int_data,cover_data,p.adj = p.adj))
 
   }
 

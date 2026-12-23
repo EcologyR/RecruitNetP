@@ -5,7 +5,8 @@ test_that("RN_to_matrix rec has non-negative values for Fcr (Amoladeras)", {
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "rec",
-    weight     = "Fcr"
+    weight     = "Fcr",
+    p.adj="FALSE"
   )
 
   expect_true(all(net >= 0, na.rm = TRUE))
@@ -20,7 +21,8 @@ test_that("RN_to_matrix fac produces sparse matrix (Amoladeras)", {
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "fac",
-    weight     = "Fcr"
+    weight     = "Fcr",
+    p.adj="FALSE"
   )
 
   # facilitation shpould provide many zeroes
@@ -38,7 +40,8 @@ test_that("RN_to_matrix comp produces values only for depressing interactions", 
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "comp",
-    weight     = "Fcr"
+    weight     = "Fcr",
+    p.adj="FALSE"
   )
 
   # A matrix with signal  (not all zero)
@@ -54,14 +57,16 @@ test_that("Changing weight changes matrix values (Amoladeras)", {
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "rec",
-    weight     = "Fcr"
+    weight     = "Fcr",
+    p.adj="FALSE"
   )
 
   net_RII <- suppressWarnings(RN_to_matrix(
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "rec",
-    weight     = "RII"
+    weight     = "RII",
+    p.adj="FALSE"
   ))
 
   # same dimension
@@ -79,7 +84,8 @@ test_that("RN_to_matrix keeps Open column but it may be zero for some indices", 
     int_data   = Amoladeras_int,
     cover_data = Amoladeras_cover,
     int_type   = "rec",
-    weight     = "Ns"
+    weight     = "Ns",
+    p.adj="FALSE"
   ))
 
   expect_true("Open" %in% colnames(net))

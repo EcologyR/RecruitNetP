@@ -4,7 +4,8 @@
 #' conducts statistical tests for each pairwise interaction, indicating whether
 #' the effect of the canopy species on recruitment is enhancing (i.e. positive),
 #' depressing (i.e. negative), neutral, or whether it could not be tested due to
-#'  low sample size.
+#' low sample size. It also allows the possibility of obtaining the results 
+#' correcting from multiple testing.
 
 #'**IMPORTANT NOTE: Data on recruitment in Open is required for the tests.**
 
@@ -32,6 +33,7 @@
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #' @param int_type Indicates the type of plant-plant interaction that will be
 #' analyzed: general recruitment, recruitment enhancement (i.e. facilitation)
 #' or recruitment depression (i.e. competition).
@@ -95,18 +97,19 @@
 #'
 #' @examples
 #'
-#' int_signif_rec <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "rec")
+#' int_signif_rec <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "rec", p.adj ="FALSE")
 #' head(int_signif_rec)
 #'
-#' int_signif_fac <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "fac")
+#' int_signif_fac <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "fac",p.adj ="FALSE")
 #' head(int_signif_fac)
 #'
-#' int_signif_comp <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "comp")
+#' int_signif_comp <- int_significance(Amoladeras_int, Amoladeras_cover, int_type = "comp", p.adj ="FALSE")
 #' head(int_signif_comp)
 #'
-int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp")){
+int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
+  p.adj <- match.arg(p.adj)
 
   if (!"Open" %in% int_data$Canopy) {
     stop("tests cannot be conducted because your data does not contain a
@@ -116,9 +119,7 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="rec"){
 
     data<-comm_to_RN_UNI(int_data,cover_data)
-    df<-int_significance_UNI(data)
-    
-    message("P-values are unadjusted for multiple tests")
+    df<-int_significance_UNI(data,p.adj = p.adj)
     if(length(unique(df$Test_type))>1) {
       message("Different tests were used for different canopy-recruit pairs.
               Check column Test_type")
@@ -128,11 +129,10 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="fac"){
 
     data<-comm_to_RN_BI(int_data,cover_data)
-    df<-int_significance_BI (data)
+    df<-int_significance_BI (data,p.adj = p.adj)
     df<-df[df$Effect_int=="Enhancing",]
     
-    message("P-values are unadjusted for multiple tests")
-    
+      
     if(length(unique(df$Test_type))>1)
       message("Different tests were used for different canopy-recruit pairs.
               Check column Test_type")
@@ -141,9 +141,9 @@ int_significance <- function(int_data, cover_data, int_type=c("rec", "fac","comp
   if(int_type=="comp"){
 
     data<-comm_to_RN_UNI_COMP(int_data,cover_data)
-    df<-int_significance_BI_COMP(data)
+    df<-int_significance_BI_COMP(data,p.adj = p.adj)
     df<-df[df$Effect_int=="Depressing",]
-    message("P-values are unadjusted for multiple tests")
+    
     
     if(length(unique(df$Test_type))>1)
       message("Different tests were used for different canopy-recruit pairs.

@@ -1,5 +1,9 @@
 #' Visualize a heatmap of the interactions matrix.
 #'
+#'@description
+#' It allows the visualization of the matrices of general recruitment, recruitment enhancement (i.e.
+#' facilitation) or recruitment depression (i.e. competition) interactions, presenting different 
+#' metrics and allowing for multiple testing adjustments
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #'
@@ -22,6 +26,7 @@
 #'   possible interactions in the study system). "Open" is not included as a
 #'   canopy species category.
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #' @param weight
 #' Specifies the metric used to represent interaction strength (i.e., the
@@ -51,12 +56,13 @@
 #' @export
 #'
 #' @examples
-#' RN_heatmap(Amoladeras_int, Amoladeras_cover, int_type="fac", weight ="Ns")
+#' RN_heatmap(Amoladeras_int, Amoladeras_cover, int_type="fac", weight ="Ns",p.adj ="FALSE")
 #'
-RN_heatmap <- function(int_data,cover_data,int_type=c("rec","fac","comp"), weight = c("Pcr","Fcr","Dcr","Dro","Ns", "NintC", "NintA", "RII")) {
+RN_heatmap <- function(int_data,cover_data,int_type=c("rec","fac","comp"), weight = c("Pcr","Fcr","Dcr","Dro","Ns", "NintC", "NintA", "RII"),p.adj = c("TRUE", "FALSE")) {
 
   int_type <- match.arg(int_type)
   weight <- match.arg(weight)
+  p.adj <- match.arg(p.adj)
 
   if(int_type=="rec"){
 
@@ -117,7 +123,7 @@ RN_heatmap <- function(int_data,cover_data,int_type=c("rec","fac","comp"), weigh
 
     data<-comm_to_RN_BI(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI (data))
+    df<-suppressWarnings(int_significance_BI (data, p.adj = p.adj))
     df<-df[df$Effect_int=="Enhancing",]
     fac_int<-paste(df$Canopy,df$Recruit, sep="_")
     db<-suppressWarnings(associndex_UNISITE_BI(comm_to_RN_BI(int_data,cover_data)))
@@ -162,7 +168,7 @@ RN_heatmap <- function(int_data,cover_data,int_type=c("rec","fac","comp"), weigh
 
     data<-comm_to_RN_UNI_COMP(int_data,cover_data)
     data$int<-paste(data$Canopy,data$Recruit, sep="_")
-    df<-suppressWarnings(int_significance_BI_COMP (data))
+    df<-suppressWarnings(int_significance_BI_COMP (data, p.adj = p.adj))
     df<-df[df$Effect_int=="Depressing",]
     comp_int<-paste(df$Canopy,df$Recruit, sep="_")
     db<-suppressWarnings(associndex_UNISITE_BI_COMP(comm_to_RN_UNI_COMP(int_data,cover_data)))

@@ -15,6 +15,7 @@ visu_funtopol_rec <- function(int_data,cover_data){
 
   int_data0<-int_data
   cover_data0<-cover_data
+  p.adj <- match.arg(p.adj)
 
   int_data<-comm_to_RN(int_data,cover_data,expand="yes", rm_sp_no_cover="allsp" )
 
@@ -23,7 +24,7 @@ visu_funtopol_rec <- function(int_data,cover_data){
 
   nodes_list <- funtopol_UNI(int_data)$Functional_classification
 
-  int_data_plot<-int_significance(int_data0,cover_data0, int_type=c("rec"))
+  int_data_plot<-int_significance(int_data0,cover_data0, int_type=c("rec"),p.adj = "FALSE")
   int_data_plot <- int_data_plot[, c("Canopy", "Recruit", setdiff(names(int_data_plot), c("Canopy","Recruit")))]
 
   g <- igraph::graph_from_data_frame(int_data_plot, directed = TRUE)
