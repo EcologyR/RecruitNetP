@@ -4,7 +4,8 @@
 #' @description
 #' Calculates basic descriptors of the interactions network, such as its size
 #' described by the number of nodes and links, and its complexity, which is
-#' proportional to network connectance.
+#' proportional to network connectance.It also allows the possibility of obtaining 
+#'the results correcting from multiple testing.
 #'
 #' @inheritParams int_significance
 #'
@@ -43,19 +44,20 @@
 #'
 #' @examples
 #
-#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="rec")
-#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="fac")
-#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="comp")
+#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="rec", p.adj ="FALSE")
+#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="fac",p.adj ="FALSE")
+#'RN_dims(Amoladeras_int, Amoladeras_cover, int_type="comp",p.adj ="FALSE")
 #'
 #'
 #'
 #'
-RN_dims <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
+RN_dims <- function(int_data,cover_data, int_type=c("rec","fac","comp"),p.adj = c("TRUE", "FALSE")){
 
   int_type <- match.arg(int_type)
-
+  p.adj <- match.arg(p.adj)
+  
   if(int_type=="rec"){
-
+if(p.adj="TRUE"){warning ("p.adj will be ignored because no statistical test is run in this interaction type")}
     int_data <-comm_to_RN_UNI(int_data,cover_data)
 
     # FUNCTION
@@ -74,7 +76,7 @@ RN_dims <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
   if(int_type=="fac"){
 
     int_data <-suppressWarnings(RN_to_matrix(int_data,cover_data,
-                                             int_type="fac",weight="Pcr"))
+                                             int_type="fac",weight="Pcr",p.adj = p.adj))
 
     df <-int_data
     n_nodes_nurse <-dim(df)[2]
@@ -94,7 +96,7 @@ RN_dims <- function(int_data,cover_data, int_type=c("rec","fac","comp")){
   if(int_type=="comp"){
 
     int_data <-suppressWarnings(RN_to_matrix(int_data,cover_data,
-                                             int_type="comp",weight="Pcr"))
+                                             int_type="comp",weight="Pcr",p.adj = p.adj))
 
     df <-int_data
     n_nodes_canopy_depressing <-dim(df)[2]
