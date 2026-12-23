@@ -1422,10 +1422,10 @@ int_significance_BI_COMP <- function(int_data,p.adj=c("TRUE","FALSE")){
 
 # -------------------------------------------------------
 
-node_degrees_BI <- function(int_data,cover_data){
+node_degrees_BI <- function(int_data,cover_data,p.adj = c("TRUE", "FALSE")){
 
-
-  matrix_Fcr<-RN_to_matrix(int_data,cover_data, int_type="fac", weight="Fcr")
+p.adj <- match.arg(p.adj)
+  matrix_Fcr<-RN_to_matrix(int_data,cover_data, int_type="fac", weight="Fcr",p.adj = p.adj)
   matrix_Pcr <-ifelse(matrix_Fcr>0,1,0)
   p<-associndex(int_data,cover_data,expand="no",rm_sp_no_cover="onlycanopy", threshold_density = NULL)
   node_abund <-unique(p[,c("Canopy","Ac")])
@@ -1473,10 +1473,10 @@ node_degrees_BI <- function(int_data,cover_data){
 }
 
 #--------------------------------------------------------
-node_degrees_BI_COMP <- function(int_data,cover_data){
+node_degrees_BI_COMP <- function(int_data,cover_data,p.adj = c("TRUE", "FALSE")){
 
-
-  matrix_Fcr<-RN_to_matrix(int_data,cover_data, int_type="comp", weight="RII")
+ p.adj <- match.arg(p.adj)
+  matrix_Fcr<-RN_to_matrix(int_data,cover_data, int_type="comp", weight="RII",p.adj = p.adj)
   matrix_Pcr <-ifelse(matrix_Fcr<0,1,0)
   p<-associndex(int_data,cover_data,expand="yes",rm_sp_no_cover="onlycanopy", threshold_density = NULL)
   node_abund <-unique(p[,c("Canopy","Ac")])
