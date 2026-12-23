@@ -5,9 +5,11 @@
 #' "Open", enhances, depresses or has a neutral effect on the recruitment of a given
 #' recruit species. **Input**:The canopy-recruit interactions dataset and the canopy
 #' cover dataset (details as explained in [int_significance()] documentation).
+#'It also allows the possibility of obtaining the results correcting from multiple testing.
 #'
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
 #'
 #' @returns The same variables provided by the function [int_significance()]
 #' but without distinguishing between canopy species.
@@ -16,7 +18,7 @@
 #' @export
 #'
 #' @examples
-#' recruitment_niche_test (Amoladeras_int, Amoladeras_cover)
+#' recruitment_niche_test (Amoladeras_int, Amoladeras_cover,p.adj="FALSE")
 #'
 recruitment_niche_test <- function(int_data,cover_data,p.adj=c("TRUE","FALSE")){
 
@@ -80,7 +82,7 @@ if(p.adj=="TRUE"){ Significance <-p.adjust( Significance, method = "fdr", n = le
   }
   df$Test_type <- Test_type
 
-  message("P-values are unadjusted for multiple tests")
+  
   if(length(unique(df$Test_type))>1) warning("Different tests were used for different canopy-recruit pairs. Check column Test_type")
 
   Effect_int <- c()
