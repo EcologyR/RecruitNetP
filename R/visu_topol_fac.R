@@ -7,7 +7,11 @@
 #' It may be frequent that in recruitment enhancement (i.e. facilitation) or
 #' depression (i.e.competition) networks, there is not any SCC as they tend to
 #' have smaller dimensions that general recruitment networks.
+#' It also allows the possibility of obtaining the results correcting from multiple testing.
+
 #'
+#' @param p.adj Indicates whether the p-value correction after multiple testing (fdr) is applied ("TRUE") or not ("FALSE")
+
 #' @inheritParams check_interactions
 #' @inheritParams check_cover
 #' @inheritParams visu_topol_depre
@@ -18,16 +22,17 @@
 #'
 #' @examples
 #'
-#'visu_topol_fac(test_data$com,test_data$cov)
+#'visu_topol_fac(test_data$com,test_data$cov,p.adj ="FALSE")
 #'
 visu_topol_fac <- function(int_data,
                            cover_data,
                            layout_fun = igraph::layout_with_fr,
                            vertex_size = 20,
-                           edge_arrow_size = 0.4) {
+                           edge_arrow_size = 0.4,p.adj = c("TRUE", "FALSE")) {
+  p.adj <- match.arg(p.adj)
 
   # 1. Rebuild graph (same logic as inside depre_topol)
-  M <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = "Pcr")
+  M <- RN_to_matrix(int_data, cover_data, int_type = "fac", weight = "Pcr",p.adj = p.adj)
 
   species <- union(rownames(M), colnames(M))
 
